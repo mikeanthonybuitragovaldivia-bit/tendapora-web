@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contáctanos | Terreno Porã</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="pora taru copia.png">
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="proyectos.html">Proyectos</a></li>
+    <li><a href="promociones.html">Promociones</a></li>
+    <li><a href="trabaja.html">Trabaja con nosotros</a></li>
+    <li><a href="contacto.html" class="nav-cta">Contáctanos</a></li>
+  </ul>
+</nav>
+
+<!-- HEADER -->
+<section style="padding:140px 60px 40px; background:#1a5c2e; color:white;">
+  <h1>Contáctanos</h1>
+  <p>Estamos listos para ayudarte a invertir</p>
+</section>
+
+<!-- CONTENIDO -->
+<section style="padding:80px 60px; display:flex; gap:60px; flex-wrap:wrap;">
+
+  <!-- FORMULARIO -->
+  <div style="flex:1; min-width:300px;">
+
+    <h2>Envíanos un mensaje</h2>
+
+    <form onsubmit="enviarContacto(event)" style="display:flex; flex-direction:column; gap:15px;">
+
+      <input type="text" id="nombre" placeholder="Nombre completo" >
+      <input type="tel" id="telefono" placeholder="Teléfono" >
+      <input type="email" id="email" placeholder="Correo electrónico">
+
+      <textarea id="mensaje" placeholder="Escribe tu consulta"></textarea>
+
+      <button class="btn-primary">Enviar por WhatsApp</button>
+
+    </form>
+
+  </div>
+
+  <!-- MAPA -->
+  <div style="flex:1; min-width:300px;">
+    <h2>Ubicación</h2>
+
+    <div style="margin-top:20px; border-radius:20px; overflow:hidden;">
+      <iframe 
+        src="https://www.google.com/maps?q=Tarumandy,Paraguay&output=embed"
+        width="100%" 
+        height="350" 
+        style="border:0;">
+      </iframe>
+    </div>
+
+
+
+  </div>
+
+</section>
+
+<script>
+function enviarContacto(e) {
+  e.preventDefault();
+
+  const nombre = document.getElementById("nombre").value;
+  const telefono = document.getElementById("telefono").value;
+  const email = document.getElementById("email").value;
+  const mensaje = document.getElementById("mensaje").value;
+
+  const texto =
+  `🌿 CONSULTA%0A%0A` +
+  `👤 ${nombre}%0A` +
+  `📞 ${telefono}%0A` +
+  `📧 ${email}%0A` +
+  `💬 ${mensaje}`;
+
+  window.open(`https://wa.link/6lq9du`, "_blank");
+}
+</script>
+
+</body>
+</html>

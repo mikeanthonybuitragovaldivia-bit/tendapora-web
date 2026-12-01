@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabaja con nosotros | Terreno Porã</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body style="background-color: #f9fbf9;">
+
+  <nav id="navbar">
+    <div class="nav-logo">
+      <a href="index.html"><img src="pora taru copia.png" alt="Inmobiliaria Porã"></a>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Inicio</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="nav-dropdown-toggle" onclick="toggleDropdown(event)">Proyectos <span class="nav-arrow">▾</span></a>
+        <!--<ul class="nav-dropdown-menu">
+           <li><a href="tarumandy.html">Tarumandy</a></li>
+        </ul>-->
+      </li>
+      <li><a href="promociones.html">Promociones</a></li>
+      <li><a href="trabaja.html">Trabaja con nosotros</a></li>
+      <li><a href="contacto.html" class="nav-cta">Contáctanos</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <section class="page-hero page-hero--short">
+    <div class="page-hero-content">
+      <span class="section-tag">Sumate al equipo</span>
+      <h1 class="section-title" style="color:#1a5c2e; font-family: 'Playfair Display', serif; font-size:clamp(36px,5vw,64px); font-weight: 900;">Trabaja con nosotros</h1>
+      <p class="section-sub" style="margin:0 auto; font-family: 'DM Sans', sans-serif;">Formá parte de una empresa en crecimiento comprometida con el futuro de las familias.</p>
+    </div>
+  </section>
+
+  <section class="trabaja-section">
+    <div style="max-width:1100px; margin:0 auto; padding: 50px 20px;">
+
+      <div class="job-offer-row">
+        <div class="job-offer-img">
+          <img src="C1.jpg" alt="Coordinador Externo">
+        </div>
+        <div class="job-offer-info">
+          <span class="job-location">📍 Santa Cruz, Bolivia</span>
+          <h2 class="job-offer-title">Coordinador Externo</h2>
+          <p class="job-offer-desc">Responsable de coordinar equipos de ventas en campo y apoyar en la gestión de proyectos inmobiliarios.</p>
+          <div class="job-offer-tags">
+            <span class="job-tag">🕐 Tiempo flexible</span>
+            <span class="job-tag">📈 Comisiones</span>
+          </div>
+          <button class="btn-postular" onclick="mostrarFormulario('Coordinador Externo')" target="_blank">Postular ahora</button>
+        </div>
+      </div>
+
+      <div class="job-divider"></div>
+
+      <div class="job-offer-row">
+        <div class="job-offer-img">
+          <img src="V1.jpg" alt="Asesor Comercial">
+        </div>
+        <div class="job-offer-info">
+          <span class="job-location">📍 Santa Cruz, Bolivia</span>
+          <h2 class="job-offer-title">Asesor Comercial</h2>
+          <p class="job-offer-desc">Buscamos personas dinámicas para asesorar a clientes en la compra de terrenos. Excelentes comisiones.</p>
+          <div class="job-offer-tags">
+            <span class="job-tag">💰 Excelentes comisiones</span>
+            <span class="job-tag">🕐 Horario flexible</span>
+          </div>
+          <button class="btn-postular" onclick="mostrarFormulario('Asesor Comercial')">Postular ahora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formulario" style="display:none; background-color: #f0f3f0; padding: 60px 10px;">
+    <div style="max-width:640px; margin:0 auto;">
+
+      <div style="background: linear-gradient(135deg, #6a1b9a 0%, #1a5c2e 100%); border-radius: 8px 8px 0 0; padding: 40px 30px; color: white;">
+        <img src="LOGO.png" alt="Porã" style="height: 35px; margin-bottom: 20px; filter: brightness(0) invert(1);">
+        <h2 style="font-family: 'DM Sans', sans-serif; font-size: 32px; margin-bottom: 10px;">¡Tu talento tiene lugar aquí!</h2>
+        <p style="opacity: 0.9; font-size: 14px;">Completá tus datos y te contactamos a la brevedad.</p>
+      </div>
+
+      <div id="cargoBadge" style="background: white; margin: 15px 0; padding: 20px 25px; border-radius: 8px; font-weight: bold; color: #1a5c2e; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 10px solid #6a1b9a;">
+        Cargo: —
+      </div>
+
+      <form onsubmit="enviarPostulacion(event)">
+        
+        <p style="color: #db4437; font-size: 13px; margin-bottom: 15px; padding-left: 5px;">* Indica que la pregunta es obligatoria</p>
+
+        <div style="background: white; border-radius: 8px; padding: 25px; margin-bottom: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+          <label style="display: block; margin-bottom: 15px; font-weight: 500;">Nombre completo *</label>
+          <input type="text" id="nombre" placeholder="Tu respuesta" required style="width: 100%; border: none; border-bottom: 1px solid #ddd; padding: 10px 0; outline: none; font-size: 15px;">
+        </div>
+
+        <div style="background: white; border-radius: 8px; padding: 25px; margin-bottom: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+          <label style="display: block; margin-bottom: 15px; font-weight: 500;">Número de celular / WhatsApp *</label>
+          <input type="tel" id="telefono" placeholder="Tu respuesta" required style="width: 100%; border: none; border-bottom: 1px solid #ddd; padding: 10px 0; outline: none; font-size: 15px;">
+        </div>
+
+        <div style="background: white; border-radius: 8px; padding: 25px; margin-bottom: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+          <label style="display: block; margin-bottom: 15px; font-weight: 500;">Ciudad de residencia *</label>
+          <input type="text" id="ciudad" placeholder="Tu respuesta" required style="width: 100%; border: none; border-bottom: 1px solid #ddd; padding: 10px 0; outline: none; font-size: 15px;">
+        </div>
+
+        <div style="background: white; border-radius: 8px; padding: 25px; margin-bottom: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+          <label style="display: block; margin-bottom: 15px; font-weight: 500;">Cuéntanos sobre ti</label>
+          <textarea id="mensaje" placeholder="Tu respuesta" style="width: 100%; border: none; border-bottom: 1px solid #ddd; padding: 10px 0; outline: none; font-size: 15px; min-height: 80px; font-family: inherit;"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 5px;">
+          <button type="submit" id="btnSubmitForm" style="background: #6a1b9a; color: white; border: none; padding: 12px 30px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 14px; transition: 0.3s;">Enviar</button>
+          <span onclick="ocultarFormulario()" style="color: #1a5c2e; cursor: pointer; font-size: 14px; font-weight: 600; text-decoration: underline;">Cancelar</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="pora taru white.png" alt="Inmobiliaria Porã">
+        <p>Invertí en terrenos con respaldo real. Tu patrimonio, tu futuro, tu familia.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="index.html">Inicio</a>
+        <a href="tarumandy.html">Proyectos</a>
+        <a href="trabaja.html">Trabaja con nosotros</a>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contacto</h4>
+        <p>📞 +595 981123456</p>
+        <p>📍 Santa Cruz, Bolivia</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Terreno Porã · Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
